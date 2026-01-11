@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dynamic Canvas Chart Lab</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="theme-dark">
+  <div class="app">
+    <header class="topbar">
+      <h1>Dynamic Chart Visualization (Canvas)</h1>
+
+      <div class="controls">
+        <button id="btnToggle">Pause</button>
+        <button id="btnReset">Reset</button>
+
+        <label class="ctrl">
+          Speed (ms)
+          <input id="speed" type="range" min="100" max="2000" step="50" value="1000">
+          <span id="speedVal">1000</span>
+        </label>
+
+        <label class="ctrl">
+          Min
+          <input id="minVal" type="number" value="0" step="10">
+        </label>
+
+        <label class="ctrl">
+          Max
+          <input id="maxVal" type="number" value="600" step="10">
+        </label>
+
+        <label class="ctrl">
+          <input id="toggleGrid" type="checkbox" checked>
+          Grid
+        </label>
+
+        <label class="ctrl">
+          Smoothing
+          <select id="smoothing">
+            <option value="none">None</option>
+            <option value="ma">Moving Average</option>
+            <option value="bezier">Bezier</option>
+          </select>
+        </label>
+
+        <label class="ctrl">
+          Chart Type
+          <select id="chartType">
+            <option value="line">Line</option>
+            <option value="area">Area</option>
+            <option value="bar">Bar</option>
+            <option value="scatter">Scatter</option>
+          </select>
+        </label>
+
+        <label class="ctrl">
+          Series
+          <select id="seriesCount">
+            <option value="1">1</option>
+            <option value="2" selected>2</option>
+            <option value="3">3</option>
+          </select>
+        </label>
+
+        <label class="ctrl">
+          Theme
+          <select id="theme">
+            <option value="theme-dark" selected>Dark</option>
+            <option value="theme-light">Light</option>
+            <option value="theme-contrast">High contrast</option>
+          </select>
+        </label>
+
+        <button id="btnExport">Export PNG</button>
+      </div>
+    </header>
+
+    <main class="main">
+      <div class="canvasWrap">
+        <canvas id="chartCanvas" width="900" height="600"></canvas>
+        <div id="tooltip" class="tooltip" hidden></div>
+      </div>
+
+      <aside class="stats" id="statsPanel">
+        <h2>Live Stats</h2>
+        <div class="statRow"><span>Current:</span><b id="stCurrent">-</b></div>
+        <div class="statRow"><span>Min:</span><b id="stMin">-</b></div>
+        <div class="statRow"><span>Max:</span><b id="stMax">-</b></div>
+        <div class="statRow"><span>Average:</span><b id="stAvg">-</b></div>
+        <div class="statRow"><span>Trend:</span><b id="stTrend">-</b></div>
+        <p class="hint">
+          Hover over the chart for tooltips. Use the controls to switch types, speed, smoothing, themes.
+        </p>
+      </aside>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
